@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS pour les couleurs */
+:root {
+  --primary: #1B4332;
+  --gold: #D4A017;
+  --warm: #FAF8F3;
+}
+
+/* Support RTL */
+[dir="rtl"] {
+  font-family: 'Cairo', 'Amiri', sans-serif;
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .text-right {
+  text-align: right;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+/* Animations personnalisées */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(27, 67, 50, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(27, 67, 50, 0.2);
+}
+
+/* Patterns africains subtils */
+.african-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(212, 160, 23, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(27, 67, 50, 0.1) 2px, transparent 2px);
+  background-size: 40px 40px;
+}
+
+/* Styles pour l'arbre D3 */
+.tree-node {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tree-node:hover {
+  transform: scale(1.1);
+}
+
+.tree-link {
+  fill: none;
+  stroke: #1B4332;
+  stroke-width: 2px;
+  transition: all 0.3s ease;
+}
+
+.tree-link.tariqa-tijaniyya {
+  stroke: #16a34a;
+}
+
+.tree-link.tariqa-mouridiyya {
+  stroke: #3b82f6;
+}
+
+.tree-link.tariqa-autre {
+  stroke: #D4A017;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Dark mode */
+.dark {
+  --primary: #2d5a3d;
+  --warm: #1a1a1a;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
